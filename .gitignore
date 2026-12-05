@@ -32,3 +32,10 @@ Thumbs.db
 
 # Logs and local runtime output
 *.log
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
+*.pem
+*.key

@@ -1,2 +1,0 @@
-obj/Debug/net9.0/Protos/AnalisePrev.cs \
-obj/Debug/net9.0/Protos/AnalisePrevGrpc.cs: Protos/analise_prev.proto

@@ -166,7 +166,12 @@ class Sensor
     {
         try
         {
-            var factory = new ConnectionFactory() { HostName = "localhost", UserName = "admin", Password = "password123" };
+            var factory = new ConnectionFactory()
+            {
+                HostName = Environment.GetEnvironmentVariable("RABBITMQ_HOST") ?? "localhost",
+                UserName = Environment.GetEnvironmentVariable("RABBITMQ_USER") ?? "guest",
+                Password = Environment.GetEnvironmentVariable("RABBITMQ_PASSWORD") ?? "guest"
+            };
             rabbitConn = factory.CreateConnectionAsync().GetAwaiter().GetResult();
             rabbitChan = rabbitConn.CreateChannelAsync().GetAwaiter().GetResult();
             rabbitChan.ExchangeDeclareAsync(exchange: "sensor_data", type: ExchangeType.Topic, durable: false, autoDelete: false, arguments: null, passive: false, noWait: false, cancellationToken: default).GetAwaiter().GetResult();

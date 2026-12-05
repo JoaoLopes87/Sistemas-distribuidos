@@ -803,8 +803,12 @@ class SensorApp:
 
     def _publish_rabbitmq(self, stype, value, timestamp):
         try:
-            credentials = pika.PlainCredentials('admin', 'password123')
-            params = pika.ConnectionParameters('localhost', credentials=credentials)
+            credentials = pika.PlainCredentials(
+                os.getenv('RABBITMQ_USER', 'guest'),
+                os.getenv('RABBITMQ_PASSWORD', 'guest')
+            )
+            host = os.getenv('RABBITMQ_HOST', 'localhost')
+            params = pika.ConnectionParameters(host, credentials=credentials)
             conn = pika.BlockingConnection(params)
             ch = conn.channel()
             ch.exchange_declare(exchange='sensor_data', exchange_type='topic', durable=False)

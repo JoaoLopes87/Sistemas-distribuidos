@@ -112,7 +112,12 @@ class Gateway
     {
         try
         {
-            var factory = new ConnectionFactory() { HostName = "localhost", UserName = "admin", Password = "password123" };
+            var factory = new ConnectionFactory()
+            {
+                HostName = Environment.GetEnvironmentVariable("RABBITMQ_HOST") ?? "localhost",
+                UserName = Environment.GetEnvironmentVariable("RABBITMQ_USER") ?? "guest",
+                Password = Environment.GetEnvironmentVariable("RABBITMQ_PASSWORD") ?? "guest"
+            };
             rabbitConnection = factory.CreateConnectionAsync(cancellationToken: default).GetAwaiter().GetResult();
             rabbitChannel = rabbitConnection.CreateChannelAsync(cancellationToken: default).GetAwaiter().GetResult();
 
